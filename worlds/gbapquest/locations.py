@@ -133,7 +133,7 @@ def create_events(world: GBAPQuestWorld) -> None:
     button_item = items.GBAPQuestItem("Top Left Room Button Pressed", ItemClassification.progression, None, world.player)
     button_in_top_left_room.place_locked_item(button_item)
 
-    # A way simpler way to do create an event location/item pair is by using the region.create_event helper.
+    # A way simpler way to do create an event location/item pair is by using the region.add_event helper.
     # Luckily, we have another event we want to create: The Victory event.
     # We will use this event to track whether the player can win the game.
     # The Victory event is a completely optional abstraction - This will be discussed more in set_rules().
