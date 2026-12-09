@@ -28,6 +28,7 @@ class GBAPQuestWebWorld(WebWorld):
         "setup/en",
         ["NewSoupVi", "Meliacci"],
     )
+    # GBAPQuest: i will eventually translate this to Spanish and German, but today is not that day.
     # # Let's have our setup guide in German as well.
     # # Do not translate the title and description!
     # # WebHost needs them to be the same to identify that it is the same tutorial.

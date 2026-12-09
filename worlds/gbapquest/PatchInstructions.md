@@ -1,4 +1,24 @@
-# Static Modes
+########################
+# Hic sunt dracones... #
+#  Here be dragons...  #
+########################
+
+THIS IS NOT MEANT FOR YOU.
+
+This is a Helper file, you might have several similar files yourself while deciphering the instructions you need to hack or alter programatically, however these are Game Specific.
+
+This file has been left here as a warning and example of notes(Mind you not particularly good ones) that you should have and define for your work on your own games.
+
+This includes ARM/THUMB assembly Code, The original code Snippet(You would not normally have this, however as i am the author for the GBAPQuest ROM i can just look it up),  and what you want to replace it with, and posibly the equivalent human readable code for your own reference.
+
+Remember, DOCUMENTATION IS KING. you will eventually have to re-read your own code without any idea of what you originally planned, thus any Clues, comments and documents you can leave your future self will be greatly helpful. 
+
+
+# Set Static Modes
+
+The Original ROM includes Default Debug Modes which are able to be triggered with the Start Key.
+
+Here we disable the check for Hitting start when we check for debug modes on reload
 
 DisableDebugModes
     Originally: 
@@ -39,17 +59,20 @@ Meaning we calculate the difference to the base addres and Apply the Values at R
 Now the Static Data at ROM
 
 ```
-    ('Initializers',0x0803d28c,0xf0) # A single Initializer is 0x0f and has the Struct EInteractType, Better to build Programmatically
-    ('humanTiles',0x08005224,0x200) # Eventually i wanna change this
-    ('humanPal',0x08005424,0x10) # And if i do i would have to update this as well
+    ('Initializers',0x0803d28c,0xf0) # A single Initializer is 0x0f long and has the Struct EInteractType, Better to build Programmatically
+    ('humanTiles',0x08005224,0x200) # Eventually i wanna change the tiles that the human uses, given we could choose to have different Sprites from the yaml, just as the Original APquest does.
+    ('humanPal',0x08005424,0x10) # And if i do, i would have to update this as well, given we would need to change what the pallette reads
 ```
 
-## Should no longer be reachable but JUST in case you CAN Disable the Modes to the correct Ones
+## Disabling the Debug Modes
+
+Should no longer be reachable but JUST in case you CAN Disable the Modes to the correct ones if it EVER gets triggered (Should be unreachable code but hey, you never know what Magic someone can do)
+
 At address 0x08:00:0f30
 On Reset:
     Originally: HammerMode=HammerMode^1; 53 40: eor r3, r2 (Where previously mov r2, #0x1)
     HammerMode=1;    01 23: mov r3, #0x01
-    HammerMode=0;    00 23: mov r3, #0x01
+    HammerMode=0;    00 23: mov r3, #0x00
 
 
 At address 0x08:00:1026
@@ -57,14 +80,17 @@ At address 0x08:00:1026
 On Reset:
     Originally: *PTRToHardmodeRam = *PTRToHardmodeRam ^ 1; 53 40: eor r3, r2 (Where previously mov r2, #0x1)
     *PTRToHardmodeRam=1;    01 23: mov r3, #0x01
-    *PTRToHardmodeRam=0;    00 23: mov r3, #0x01
+    *PTRToHardmodeRam=0;    00 23: mov r3, #0x00
 
 At address 0x08:00:0ff4
 
 On Reset:
     Originally: *PTRTO_EXTRACHEST = *PTRTO_EXTRACHEST ^ 1; 53 40: eor r3, r2 (Where previously mov r2, #0x1)
     *PTRTO_EXTRACHEST=1;    01 23: mov r3, #0x01
-    *PTRTO_EXTRACHEST=0;    00 23: mov r3, #0x01
+    *PTRTO_EXTRACHEST=0;    00 23: mov r3, #0x00
+
+
+## Reference to the Initializers struct
 <!-- 
 # enum EInteractType   type;		//!< Interaction Type
 # 	u8	        		 x, y;		//!< Position in Meta Tiles

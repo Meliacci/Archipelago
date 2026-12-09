@@ -1,6 +1,9 @@
 from worlds.LauncherComponents import Component, Type, components, launch
 
 
+# In our case Bizhawk Client will handle our component and User-facing code, so we do not need to build a component ourselves.
+# The next fragment of comments have thus been left as is, from the APquest Fork, given that you may want to create a Component for any number of reasons.
+
 # The most common type of component is a client, but there are other components, such as sprite/palette adjusters.
 # (Note: Some worlds distribute their clients as separate, standalone programs,
 #  while others include them in the apworld itself. Standalone clients are not an apworld component,

@@ -41,15 +41,9 @@ class GBAPQuestItem(Item):
 
 # Ontop of our regular itempool, our world must be able to create arbitrary amounts of filler as requested by core.
 # To do this, it must define a function called world.get_filler_item_name(), which we will define in world.py later.
-# For now, let's make a function that returns the name of a random filler item here in items.py.
+# Originally this would return either a Confetti Cannon or Math Trap, but given the current code we simply return Confetti Cannon
 def get_random_filler_item_name(world: GBAPQuestWorld) -> str:
     # GBAPQuest Only has confetti Cannons as filler
-
-    # IMPORTANT: Whenever you need to use a random generator, you must use world.random.
-    # This ensures that generating with the same generator seed twice yields the same output.
-    # DO NOT use a bare random object from Python's built-in random module.
-    # if world.random.randint(0, 99) < world.options.trap_chance:
-    #     return "Math Trap"
     return "Confetti Cannon"
 
 
@@ -99,6 +93,7 @@ def create_all_items(world: GBAPQuestWorld) -> None:
     # Archipelago requires that each world submits as many locations as it submits items.
     # This is where we can use our filler and trap items.
     # APQuest has two of these: The Confetti Cannon and the Math Trap.
+    # GBAPQuest however only has one of these: The Confetti Cannon.
     # (Unfortunately, Archipelago is a bit ambiguous about its terminology here:
     #  "filler" is an ItemClassification separate from "trap", but in a lot of its functions,
     #  Archipelago will use "filler" to just mean "an additional item created to fill out the itempool".
@@ -126,7 +121,7 @@ def create_all_items(world: GBAPQuestWorld) -> None:
 
     # Finally, we create that many filler items and add them to the itempool.
     # To create our filler, we could just use world.create_item("Confetti Cannon").
-    # But there is an alternative that works even better for most worlds, including APQuest.
+    # But there is an alternative that works even better for most worlds, including GB/APQuest.
     # As discussed above, our world must have a get_filler_item_name() function defined,
     # which must return the name of an infinitely repeatable filler item.
     # Defining this function enables the use of a helper function called world.create_filler().
@@ -156,6 +151,11 @@ def create_all_items(world: GBAPQuestWorld) -> None:
     # Sometimes, you might want the player to start with certain items already in their inventory.
     # These items are called "precollected items".
     # They will be sent as soon as they connect for the first time (depending on your client's item handling flag).
+    
+    # In our case, given we are working with a ROM we could set the flag depending on wether we want to let this be fully ROM or server side.
+    # For now GBAPquest wants to deal with the Precollected items with the patch file that will eventually generated.
+    # This mean that the items will have already been in the Player's inventory on start instead of collected on first connection.
+
     # Players can add precollected items themselves via the generic "start_inventory" option.
     # If you want to add your own precollected items, you can do so via world.push_precollected().
     if world.options.start_with_one_confetti_cannon:

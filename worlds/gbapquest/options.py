@@ -47,6 +47,7 @@ class ExtraStartingChest(Toggle):
     display_name = "Extra Starting Chest"
 
 
+# GBAPQuest: We do not have traps in here, so this options is useless
 # class TrapChance(Range):
 #     """
 #     Percentage chance that any given Confetti Cannon will be replaced by a Math Trap.
@@ -69,6 +70,7 @@ class StartWithOneConfettiCannon(Toggle):
 
 
 # A Range is a numeric option with a min and max value. This will be represented by a slider on the website.
+# GBAPQuest: This one also does nothing in our case, we do not have a need for it, but i might change that later
 # class ConfettiExplosiveness(Range):
 #     """
 #     How much confetti each use of a confetti cannon will fire.
@@ -83,7 +85,9 @@ class StartWithOneConfettiCannon(Toggle):
 #     default = 3
 
 
-# # A Choice is an option with multiple discrete choices. This will be represented by a dropdown on the website.
+# # A Choice is an option with multiple discrete choices. This will be represented by a dropdown on the website.\
+
+# For now we do not have the Player Sprites
 # class PlayerSprite(Choice):
 #     """
 #     The sprite that the player will have.
@@ -117,6 +121,7 @@ class GBAPQuestOptions(PerGameCommonOptions):
     hammer: Hammer
     extra_starting_chest: ExtraStartingChest
     start_with_one_confetti_cannon: StartWithOneConfettiCannon
+    # GBAPQuest: We Comment this out for now since i want to change them out later
     # deathlink: Deathlink
     #trap_chance: TrapChance
     #confetti_explosiveness: ConfettiExplosiveness
@@ -129,6 +134,7 @@ option_groups = [
         "Gameplay Options",
         [HardMode, Hammer, ExtraStartingChest, StartWithOneConfettiCannon],
     ),
+    # GBAPQuest: Second Verse Same as the first
     # OptionGroup(
     #     "Aesthetic Options",
     #     [ConfettiExplosiveness, PlayerSprite],
@@ -143,6 +149,7 @@ option_presets = {
         "extra_starting_chest": False,
         "start_with_one_confetti_cannon": False,
         "trap_chance": 0,
+        # GBAPQuest: Third verse, same as the first
         # "confetti_explosiveness": ConfettiExplosiveness.range_start,
         # "player_sprite": PlayerSprite.option_human,
     },
@@ -152,6 +159,7 @@ option_presets = {
         "extra_starting_chest": True,
         "start_with_one_confetti_cannon": True,
         "trap_chance": 50,
+        # GBAPQuest: fourth verse, same as the third
         # "confetti_explosiveness": ConfettiExplosiveness.range_end,
         # "player_sprite": PlayerSprite.option_duck,
     },

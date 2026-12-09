@@ -4,9 +4,14 @@
 ########################
 
 This apworld is NOT meant as a learning tool for new apworld devs. You may be confusing this custom world, for the Core, Native to the AP-Launcher, APQuest.
-While APQuest is indeed the proper learning resource that everyon should point towards, THIS is a port to the GBA, 
+While APQuest is indeed the proper learning resource that everyone should point towards, THIS is a port to the GBA, 
 thus includes a lot more Jank than needed, while keeping the logic and Gameplay mostly the same.
 
+This is intended to (eventually) be a resource for developers who want to create an APworld for GBA games, or maybe even dabble in creating their own games. 
+For now this does not cover any of the more important topics of your implementation, thus care and thought should be put into your own implementation.
+
+Most of the Comments here have been Left "As is" from the APQuest Source code for convenience sake, 
+however slight modification and edit have been made in the cases where further explanation is needed.
 
 ###################
 # Further reading #

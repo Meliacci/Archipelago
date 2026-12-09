@@ -38,7 +38,7 @@ class GBAPQuestWorld(World):
     web = web_world.GBAPQuestWebWorld()
 
     # This is how we associate the options defined in our options.py with our world.
-    # (Note: options.py has been imported as "apquest_options" at the top of this file to avoid a name conflict)
+    # (Note: options.py has been imported as "gbapquest_options" at the top of this file to avoid a name conflict)
     options_dataclass = gbapquest_options.GBAPQuestOptions
     options: gbapquest_options.GBAPQuestOptions  # Common mistake: This has to be a colon (:), not an equals sign (=).
     

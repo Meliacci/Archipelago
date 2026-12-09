@@ -44,6 +44,8 @@ def create_all_regions(world: GBAPQuestWorld) -> None:
 
 
 def connect_regions(world: GBAPQuestWorld) -> None:
+    # GBAPQuest: The code in here is for now same as the normal GBAPQuest, however I do have plans for a weak "Entrance Randomization"
+    # GBAPQuest: However for now this stays same as Vanilla.
     # We have regions now, but still need to connect them to each other.
     # But wait, we no longer have access to the region variables we created in create_all_regions()!
     # Luckily, once you've submitted your regions to multiworld.regions,

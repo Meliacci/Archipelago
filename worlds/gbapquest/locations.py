@@ -13,9 +13,14 @@ if TYPE_CHECKING:
 # We will have a lookup from location name to ID here that, in world.py, we will import and bind to the world class.
 # Even if a location doesn't exist on specific options, it must be present in this lookup.
 
-# ('Initializers',0x0803d28c,0xf0) # A single Initializer is 0x0f and has the Struct EInteractType, Better to build Programmatically
+# Despite being Unique Integers, there is no need for these to be sequential, meaning we can set the integer to an Arbitrary number.
+# Ideally this would have no bearing on logic, Functionality or Otherwise, however, for GBAPQuest specifically we can abuse these numbers to give us their Coordinates.
 
+# Here is a Reference to the Struct that defines our Chest locations inside the ROM, Ripped straight from my source code for GBAPQuest.
+
+    # ('Initializers',0x0803d28c,0xf0) # A single Initializer is 0x0f and has the Struct EInteractType, Better to build Programmatically
     # Chest 1-6
+    # Type, x, y, Sprite, Reference-Item, metaTile Set
     # {EIT_CHEST, 3,5, 0x05, ITEM_HEALTH, inanimatesMetaTiles}, "Top Left Room Chest"
 	# {EIT_CHEST, 3,9, 0x05, ITEM_CONFETTI, inanimatesMetaTiles},"Bottom Left Extra Chest"//0x02 Confetti Extra Chest
 	# {EIT_CHEST, 3,11, 0x05, ITEM_SWORD, inanimatesMetaTiles}, "Bottom Left Chest"
@@ -25,6 +30,10 @@ if TYPE_CHECKING:
     # Enemies 7-8
     # {EIT_BOSS, 11,3, 0x08, 2, bossMetaTiles},//Let's start this one at EasyMode
 	# {EIT_ENEMY, 11,7, 0x01, ITEM_KEY, normal_enemyMetaTiles},//this one is also Easy mode, Hardmode Starts at 2
+# We now Translate the xy Position to the Integers in Hexadecimal (A=10, B=11, C=12, D=13, 0x10=16 etc.).
+
+## WARNING: This might be fine for your use case, but is delicate and not recommended for every case. please take care to make sure you know what you're doing.
+## In most cases you are better served by more data driven approaches.
 LOCATION_NAME_TO_ID = {
     "Top Left Room Chest": 0x35,
     "Bottom Left Extra Chest": 0x39,

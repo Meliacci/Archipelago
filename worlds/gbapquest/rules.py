@@ -25,6 +25,8 @@ def set_all_rules(world: GBAPQuestWorld) -> None:
 
 
 def set_all_entrance_rules(world: GBAPQuestWorld) -> None:
+    # GBAPQuest: The code in here is for now same as the normal GBAPQuest, however I do have plans for a weak "Entrance Randomization"
+    # GBAPQuest: However for now this stays same as Vanilla.
     # First, we need to actually grab our entrances. Luckily, there is a helper method for this.
     overworld_to_bottom_right_room = world.get_entrance("Overworld to Bottom Right Room")
     overworld_to_top_left_room = world.get_entrance("Overworld to Top Left Room")
@@ -150,3 +152,4 @@ def set_completion_condition(world: GBAPQuestWorld) -> None:
 # The exact factors are complex and not well understood, but there is no harm in trying it.
 # Generate a few seeds and see if there is a noticeable difference!
 # If you're wondering, author has checked: APQuest is too simple to see any benefits, so we'll stick with "World".
+# GBAPQuest: Checked this too, No Benefit, Goodjob :thumbsup:
